@@ -1,6 +1,6 @@
 # k-net-query
 
-K0418 · 查询参数构造 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0418 · 查询参数构造 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 URL 查询字符串解析（支持 ? 前缀、+ 与百分号解码、重复键保留及最大对数上限保护）。
 
@@ -11,7 +11,7 @@ URL 查询字符串解析（支持 ? 前缀、+ 与百分号解码、重复键�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import net_query;`：
 
 ```sh
-k add kense-labs/k-net-query --version "^0.1.0"
+k add kense-labs/k-net-query --version "^0.1.1"
 k lock
 k audit
 ```
