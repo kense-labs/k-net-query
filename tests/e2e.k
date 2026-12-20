@@ -19,5 +19,18 @@ fn main() {
     // 03: empty query & replay
     let r0 = net_query::parse_pairs("?", 4, out);
     assert(r0.ok && r0.pair_count == 0 && out.len == 0);
+    // diagnostic coverage
+    assert(net_query::query_diagnostic(0) == "ok");
+    assert(net_query::query_diagnostic(1) == "invalid_max_pairs");
+    assert(net_query::query_diagnostic(2) == "too_many_query_pairs");
+    assert(net_query::query_diagnostic(3) == "invalid_percent_encoding");
+    assert(net_query::query_diagnostic(4) == "empty_key_in_pair");
+    assert(net_query::query_diagnostic(99) == "unknown_query_error");
+    assert(net_query::query_diagnostic(-1) == "unknown_query_error");
+    // edge coverage
+    let e4 = net_query::parse_pairs("a=1", 0, keep);
+    assert(!e4.ok && e4.rc == 1 && net_query::query_diagnostic(e4.rc) == "invalid_max_pairs");
+    let e5 = net_query::parse_pairs("%ZZ=1", 4, keep);
+    assert(!e5.ok && e5.rc == 3);
     print("E2E OK");
 }
