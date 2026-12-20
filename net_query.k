@@ -1,6 +1,6 @@
 namespace net_query;
 import std;
-import .internal.core;
+import .internal.net_query_core;
 
 struct QueryResult {
     ok:            bool = false,
@@ -48,11 +48,11 @@ fn parse_pairs(raw: const u8[:], max_pairs: i64, out: u8[>..]&) -> QueryResult {
                 if k_raw.len == 0 {
                     return QueryResult { ok: false, rc: 4, .. };
                 }
-                if !core::decode_part(k_raw, buf) {
+                if !net_query_core::decode_part(k_raw, buf) {
                     return QueryResult { ok: false, rc: 3, .. };
                 }
                 buf.push(61);
-                if !core::decode_part(v_raw, buf) {
+                if !net_query_core::decode_part(v_raw, buf) {
                     return QueryResult { ok: false, rc: 3, .. };
                 }
                 buf.push(10);

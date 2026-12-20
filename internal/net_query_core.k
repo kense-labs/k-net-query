@@ -1,4 +1,4 @@
-namespace core;
+namespace net_query_core;
 import std;
 
 fn hex_val(b: u8) -> i64 {
