@@ -9,7 +9,7 @@ struct QueryResult {
     decoded_bytes: i64  = 0,
 }
 
-fn query_diagnostic(rc: i64) -> const u8[:] {
+inline fn query_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_max_pairs"; }
     if rc == 2 { return "too_many_query_pairs"; }
@@ -34,7 +34,7 @@ fn parse_pairs(raw: const u8[:], max_pairs: i64, out: u8[>..]&) -> QueryResult {
     var start: i64     = 0;
     for i in 0..s.len + 1 {
         if i == s.len || s[i] == 38 { // '&'
-            let seg = s[start..i];
+            let seg = net_query_core::_k_sub(s[..], start, i);
             if seg.len > 0 {
                 if count >= max_pairs {
                     return QueryResult { ok: false, rc: 2, .. };
